@@ -9,13 +9,16 @@
   "categories": [
     "Other"
   ],
-  "activationEvents": [],
+  "activationEvents": [
+    "workspaceContains:.git",
+    "onCommand:next-calver-tag.copyToClipboard"
+  ],
   "main": "./dist/extension.js",
   "contributes": {
     "commands": [
       {
-        "command": "next-calver-tag.helloWorld",
-        "title": "Hello World"
+        "command": "next-calver-tag.copyToClipboard",
+        "title": "Copy CalVer Tag"
       }
     ]
   },
