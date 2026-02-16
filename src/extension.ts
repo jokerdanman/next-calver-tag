@@ -48,6 +48,57 @@ function getWeekNumber(): string {
   return weekNumber.toString().padStart(2, "0");
 }
 
+// ---------------------- CalVer logic ----------------------
+
+function getNextCalVerTag(lastTag: string | null): string {
+  const year = getYearSuffix();
+  const week = getWeekNumber();
+  const currentYearWeek = `${year}${week}`;
+
+  if (!lastTag) {
+    return `${year}.${week}.01`;
+  }
+
+  const dotFormatMatch = lastTag.match(/^(\d{2})\.(\d{2})\.(\d{2})$/);
+  const compactFormatMatch = lastTag.match(/^(\d{4})\.(\d{2})$/);
+
+  let lastYear: string;
+  let lastWeek: string;
+  let lastRelease: number;
+  let useCompact = false;
+
+  if (dotFormatMatch) {
+    lastYear = dotFormatMatch[1];
+    lastWeek = dotFormatMatch[2];
+    lastRelease = parseInt(dotFormatMatch[3], 10);
+  } else if (compactFormatMatch) {
+    useCompact = true;
+    lastYear = compactFormatMatch[1].substring(0, 2);
+    lastWeek = compactFormatMatch[1].substring(2, 4);
+    lastRelease = parseInt(compactFormatMatch[2], 10);
+  } else {
+    return `${year}.${week}.01`;
+  }
+
+  const lastYearWeek = `${lastYear}${lastWeek}`;
+
+  if (lastYearWeek === currentYearWeek) {
+    const nextRelease = (lastRelease + 1).toString().padStart(2, "0");
+
+    if (useCompact) {
+      return `${currentYearWeek}.${nextRelease}`;
+    }
+
+    return `${year}.${week}.${nextRelease}`;
+  }
+
+  if (useCompact) {
+    return `${currentYearWeek}.01`;
+  }
+
+  return `${year}.${week}.01`;
+}
+
 export function activate(context: vscode.ExtensionContext) {
 	console.log('Congratulations, your extension "next-calver-tag" is now active!', '');
 }
