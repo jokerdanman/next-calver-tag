@@ -99,6 +99,65 @@ function getNextCalVerTag(lastTag: string | null): string {
   return `${year}.${week}.01`;
 }
 
+// ---------------------- Status bar ----------------------
+
+export async function updateStatusBar(
+  statusBarItem: vscode.StatusBarItem,
+  currentTagRef: { currentTag: string | null },
+  statusBarLabel: string,
+) {
+
+  if (vscode.window.visibleTextEditors.length === 0) {
+    currentTagRef.currentTag = null;
+    statusBarItem.text = `${statusBarLabel}: n/a`;
+    statusBarItem.tooltip = "No open files";
+    statusBarItem.show();
+    return;
+  }
+
+  const editor = vscode.window.activeTextEditor;
+
+  if (!editor) {
+    currentTagRef.currentTag = null;
+    statusBarItem.text = `${statusBarLabel}: n/a`;
+    statusBarItem.tooltip = "No active file";
+    statusBarItem.show();
+    return;
+  }
+
+  const cwd = path.dirname(editor.document.uri.fsPath);
+  const gitRoot = await getGitRoot(cwd);
+
+  if (!gitRoot) {
+    currentTagRef.currentTag = null;
+    statusBarItem.text = `${statusBarLabel}: n/a`;
+    statusBarItem.tooltip = "No Git repository found";
+    statusBarItem.show();
+    return;
+  }
+
+  const releaseTags = await getReleaseTags(gitRoot);
+  const lastTag = releaseTags[0] || null;
+  const nextTag = getNextCalVerTag(lastTag);
+
+  currentTagRef.currentTag = nextTag;
+  statusBarItem.text = `${statusBarLabel}: ${nextTag}`;
+
+  const markdown = new vscode.MarkdownString(undefined, true);
+  markdown.appendMarkdown(`**Project:** ${path.basename(gitRoot)}\n\n`);
+
+  if (lastTag) {
+    markdown.appendMarkdown(`**Last tag:** \`${lastTag}\`\n\n`);
+  }
+
+  markdown.appendMarkdown(`**Next tag:** \`${nextTag}\`\n\n`);
+
+  markdown.isTrusted = true;
+  statusBarItem.tooltip = markdown;
+
+  statusBarItem.show();
+}
+
 export function activate(context: vscode.ExtensionContext) {
 	console.log('Congratulations, your extension "next-calver-tag" is now active!', '');
 }
