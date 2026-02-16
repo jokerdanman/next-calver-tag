@@ -158,8 +158,56 @@ export async function updateStatusBar(
   statusBarItem.show();
 }
 
+// ---------------------- Extension activation ----------------------
+
 export function activate(context: vscode.ExtensionContext) {
-	console.log('Congratulations, your extension "next-calver-tag" is now active!', '');
+  const statusBarItem = vscode.window.createStatusBarItem(
+    vscode.StatusBarAlignment.Left,
+    30,
+  );
+
+  const currentTagRef = { currentTag: null as string | null };
+  const statusBarLabel = "$(tag) Next release";
+
+  statusBarItem.text = "Loading...";
+  statusBarItem.command = "next-calver-tag.copyToClipboard";
+  statusBarItem.show();
+
+  const copyCommand = vscode.commands.registerCommand(
+    "next-calver-tag.copyToClipboard",
+    async () => {
+      if (!currentTagRef.currentTag) {
+        vscode.window.showWarningMessage("No tag to copy");
+        return;
+      }
+      await vscode.env.clipboard.writeText(currentTagRef.currentTag);
+      vscode.window.showInformationMessage(
+        `Copied: ${currentTagRef.currentTag}`,
+      );
+    },
+  );
+
+  context.subscriptions.push(copyCommand, statusBarItem);
+
+  context.subscriptions.push(
+    vscode.window.onDidChangeActiveTextEditor(() =>
+      updateStatusBar(statusBarItem, currentTagRef, statusBarLabel),
+    ),
+  );
+
+  context.subscriptions.push(
+    vscode.workspace.onDidChangeWorkspaceFolders(() =>
+      updateStatusBar(statusBarItem, currentTagRef, statusBarLabel),
+    ),
+  );
+
+  context.subscriptions.push(
+    vscode.window.onDidChangeVisibleTextEditors(() =>
+      updateStatusBar(statusBarItem, currentTagRef, statusBarLabel),
+    ),
+  );
+
+  updateStatusBar(statusBarItem, currentTagRef, statusBarLabel);
 }
 
 export function deactivate() {}
