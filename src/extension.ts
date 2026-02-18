@@ -27,8 +27,6 @@ export async function getReleaseTags(cwd: string): Promise<string[]> {
   }
 }
 
-// ---------------------- Date helpers ----------------------
-
 function getYearSuffix(): string {
   const year = new Date().getFullYear();
   return (year % 100).toString().padStart(2, "0");
@@ -47,8 +45,6 @@ function getWeekNumber(): string {
 
   return weekNumber.toString().padStart(2, "0");
 }
-
-// ---------------------- CalVer logic ----------------------
 
 function getNextCalVerTag(lastTag: string | null): string {
   const year = getYearSuffix();
@@ -98,8 +94,6 @@ function getNextCalVerTag(lastTag: string | null): string {
 
   return `${year}.${week}.01`;
 }
-
-// ---------------------- Status bar ----------------------
 
 export async function updateStatusBar(
   statusBarItem: vscode.StatusBarItem,
@@ -157,8 +151,6 @@ export async function updateStatusBar(
 
   statusBarItem.show();
 }
-
-// ---------------------- Extension activation ----------------------
 
 export function activate(context: vscode.ExtensionContext) {
   const statusBarItem = vscode.window.createStatusBarItem(
