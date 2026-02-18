@@ -1,71 +1,106 @@
-# next-calver-tag README
+# Next CalVer Tag
 
-This is the README for your extension "next-calver-tag". After writing up a brief description, we recommend including the following sections.
+**Next CalVer Tag** automatically calculates and displays the next Calendar Version (CalVer) Git tag for your project directly in the VS Code status bar.
 
-## Features
-
-Describe specific features of your extension including screenshots of your extension in action. Image paths are relative to this README file.
-
-For example if there is an image subfolder under your extension project workspace:
-
-\!\[feature X\]\(images/feature-x.png\)
-
-> Tip: Many popular extensions utilize animations. This is an excellent way to show off your extension! We recommend short, focused animations that are easy to follow.
-
-## Requirements
-
-If you have any requirements or dependencies, add a section describing those and how to install and configure them.
-
-## Extension Settings
-
-Include if your extension adds any VS Code settings through the `contributes.configuration` extension point.
-
-For example:
-
-This extension contributes the following settings:
-
-* `myExtension.enable`: Enable/disable this extension.
-* `myExtension.thing`: Set to `blah` to do something.
-
-## Known Issues
-
-Calling out known issues can help limit users opening duplicate issues against your extension.
-
-## Release Notes
-
-Users appreciate release notes as you update your extension.
-
-### 1.0.0
-
-Initial release of ...
-
-### 1.0.1
-
-Fixed issue #.
-
-### 1.1.0
-
-Added features X, Y, and Z.
+It analyzes your existing Git tags, determines the latest release, and generates the next version based on the current year and ISO week number — ready to copy with a single click.
 
 ---
 
-## Following extension guidelines
+## ✨ Features
 
-Ensure that you've read through the extensions guidelines and follow the best practices for creating your extension.
+- 📅 Generates next CalVer tag based on **current year and ISO week**
+- 🔎 Detects the Git repository automatically
+- 🏷 Supports two tag formats:
+  - `YY.WW.PP` → `25.07.03`
+  - `YYWW.PP` → `2507.03`
+- 📌 Displays next version directly in the status bar
+- 📋 One-click copy to clipboard
+- 🧠 Automatically updates when:
+  - Active editor changes
+  - Workspace folders change
+  - Files are opened or closed
 
-* [Extension Guidelines](https://code.visualstudio.com/api/references/extension-guidelines)
+---
 
-## Working with Markdown
+## 🧮 How Versioning Works
 
-You can author your README using Visual Studio Code. Here are some useful editor keyboard shortcuts:
+The extension follows a Calendar Versioning (CalVer) strategy:
 
-* Split the editor (`Cmd+\` on macOS or `Ctrl+\` on Windows and Linux).
-* Toggle preview (`Shift+Cmd+V` on macOS or `Shift+Ctrl+V` on Windows and Linux).
-* Press `Ctrl+Space` (Windows, Linux, macOS) to see a list of Markdown snippets.
+```
+YY.WW.PP
+```
 
-## For more information
+Where:
 
-* [Visual Studio Code's Markdown Support](http://code.visualstudio.com/docs/languages/markdown)
-* [Markdown Syntax Reference](https://help.github.com/articles/markdown-basics/)
+- `YY` — last two digits of the year  
+- `WW` — ISO week number  
+- `PP` — incremental release number within the same week  
 
-**Enjoy!**
+### Example
+
+If the current week is week 07 of 2025:
+
+- No previous tag → `25.07.01`  
+- Last tag `25.07.01` → `25.07.02`  
+- New week starts → `25.08.01`  
+
+Compact format is also supported:
+
+```
+2507.01
+```
+
+---
+
+## 🖥 Status Bar
+
+The status bar shows:
+
+```
+🏷 Next release: 25.07.02
+```
+
+Hover tooltip includes:
+
+- Project name  
+- Last detected tag  
+- Next calculated tag  
+
+Click the status bar item to copy the version to your clipboard.
+
+---
+
+## ⚙ Requirements
+
+- A Git repository  
+- At least one open file in the workspace  
+
+If no repository or file is detected, the extension displays:
+
+```
+n/a
+```
+
+---
+
+## 🚀 Why Use This?
+
+- Keep consistent release versioning  
+- Avoid manual tag calculations  
+- Speed up release workflows  
+- Perfect for CI/CD pipelines and weekly release cycles  
+
+---
+
+## 📌 Ideal For
+
+- Teams using Calendar Versioning  
+- Projects with weekly release cadence  
+- Automation-heavy workflows  
+- Developers who want fast, reliable version suggestions  
+
+---
+
+Stay consistent.  
+Ship faster.  
+Let your version number manage itself.
