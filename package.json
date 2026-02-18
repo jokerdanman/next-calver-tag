@@ -2,7 +2,7 @@
   "name": "next-calver-tag",
   "displayName": "Next CalVer Tag",
   "description": "Displays the next calculated CalVer Git tag in the status bar based on your repository’s existing tags, ready to copy with one click.",
-  "version": "0.0.1",
+  "version": "0.1.0",
   "publisher": "jokerdanman",
   "repository": {
     "type": "git",
