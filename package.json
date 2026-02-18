@@ -3,8 +3,15 @@
   "displayName": "Next CalVer Tag",
   "description": "Displays the next calculated CalVer Git tag in the status bar based on your repository’s existing tags, ready to copy with one click.",
   "version": "0.0.1",
+  "publisher": "jokerdanman",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/jokerdanman/next-calver-tag"
+  },
+  "homepage": "https://github.com/jokerdanman/next-calver-tag",
   "license": "MIT",
   "icon": "./icon.png",
+  "pricing": "Free",
   "engines": {
     "vscode": "^1.109.0"
   },
